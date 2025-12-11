@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "shortcut",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "description": "快捷键操作助手",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "cookies",
+    "browsingData",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/sidebar.js",
+        "content/sidebar.html",
+        "content/sidebar.css",
+        "utils/storage-cleaner.js",
+        "icons/*.svg",
+        "icons/*.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "clear-all-storage": {
+      "description": "一键清空 Cookies + LocalStorage + SessionStorage"
+    }
+  }
+}
+
